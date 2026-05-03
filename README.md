@@ -2,94 +2,88 @@
 
 # Statistical Inference Visual Lab
 
-A React + ECharts interactive didactic tool for mathematically rigorous statistical inference. It translates abstract theorems—such as the **Neyman–Pearson Lemma** and the **Karlin–Rubin Theorem**—into dynamic, real-time visual feedback, making the internal logic of optimal testing tangible and explorable.
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E)
+![ECharts](https://img.shields.io/badge/ECharts-AA344D?style=for-the-badge&logo=apacheecharts&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)
 
-## Pedagogical Motivation
+An interactive statistical inference and visual analysis system built with React and ECharts. This project is designed to map core theorems in mathematical statistics—such as the **Neyman-Pearson Lemma** and the **Karlin-Rubin Theorem**—into dynamic visual feedback, transforming the internal mathematical logic of optimal hypothesis testing into quantifiable, interactive parameterized models.
 
-Classical statistical inference relies on a chain of deep concepts—**sufficiency**, **completeness**, **likelihood ratio**, **monotone likelihood ratio (MLR) families**, **uniformly most powerful (UMP) tests**, and **power function analysis**. Textbook treatments are necessarily analytic, but the geometric and decision-theoretic intuition is often lost. This laboratory bridges that gap by coupling immediate graphical output with direct manipulation of hypothesis components, enabling learners to:
+---
 
-- experience sampling variability and its effect on inference,
-- observe the dimensional reduction achieved by a sufficient statistic,
-- compare the size and power of tests interactively,
-- witness the construction of an optimal test via the likelihood ratio,
-- explore Neyman–Pearson optimality in simple-vs-simple settings and the extension to one-sided UMP tests in MLR families through Karlin–Rubin.
+## 📖 Motivation & Background
 
-## Theoretical Domains Covered
+The theoretical framework of classical statistical inference relies on highly abstract mathematical concepts: **Sufficiency**, **Completeness**, **Likelihood Ratios**, **Monotone Likelihood Ratio (MLR) families**, **Uniformly Most Powerful (UMP) tests**, and **Power Functions**. In conventional analytical derivations, the geometric mapping and decision-theoretic intuition of these concepts are often difficult to observe directly.
 
-The tool supports two distributional families that admit a complete sufficient statistic and, where applicable, a monotone likelihood ratio:
+This project builds a bridge between abstract theoretical equations and dynamic data visualization. Through direct manipulation of parameter spaces and immediate system feedback, it aims to achieve the following core objectives:
 
-- **Normal distribution** with unknown mean (known variance): `N(μ, σ²)` with σ² fixed. Complete sufficient statistic: sample mean `X̄`.
-- **Binomial distribution** with unknown success probability: `Bin(n, p)` with n fixed. Complete sufficient statistic: total count `ΣXᵢ`.
+- Visualize the impact of sampling variability on statistical inference boundaries.
+- Verify and visualize the information-lossless nature of Complete Sufficient Statistics via graphical mapping.
+- Quantify the trade-off between the Size (Type I error rate) and Power of hypothesis tests in a dynamic, interactive environment.
+- Construct and solve the parameter space mapping of global power curves.
+- Reveal the complementary nature of the $p$-value as a continuous evidence scale within both the Fisherian framework and Neyman-Pearson decision theory.
+- Verify the extremum properties of the Neyman-Pearson Lemma in "simple vs. simple" scenarios, and extend this to one-sided UMP tests in MLR families via the Karlin-Rubin Theorem.
 
-These families are chosen because they illustrate the transition from raw sample space to reduced sufficient-statistic space, and, under appropriate parameter restrictions (e.g., one-sided alternatives), satisfy the Karlin–Rubin conditions for UMP tests.
+## 🗺️ Experimental Workflow
 
-## Core Visualization Modules
+The architecture of this system follows a rigorous statistical analysis logic, providing a continuous experimental workflow:
 
-### 1. Data Generation & Observation
-The system secretly draws a random realisation of the **true data-generating process (DGP)**—either a Normal or Binomial distribution with pre-selected parameters. A sample of size `n` is generated and displayed as:
+1. **Empirical Data Generation & Prior Blind Testing**: The system instantiates a random distribution family in the background and generates a sample set (including Kernel Density Estimation) using Monte Carlo methods, completely hiding the Data Generating Process (DGP). Users must formulate prior model assumptions based solely on empirical distribution shapes, thereby validating the potential impact of Model Misspecification on subsequent inference.
+2. **Formal Hypothesis Formulation**: Under a specified probability model, users strictly define the parameter subspaces for $H_0$ and $H_1$. The system performs automated validation of nesting and MLR conditions, outputting standard mathematical logic notation.
+3. **Dimensionality Reduction & Sufficiency Verification**: Demonstrates how the high-dimensional multivariate sample space $\mathbb{R}^n$ projects onto a one-dimensional complete sufficient statistic $T(X)$ (e.g., sample sum), visually interpreting the dimensionality reduction effect of the Fisher-Neyman Factorization Theorem.
+4. **Optimal Test Boundary Analysis**: Renders the power functions of an "arbitrary rejection region" alongside a "likelihood-ratio rejection region". By adjusting threshold parameters, the system dynamically integrates Size and Power, proving optimality under the Neyman-Pearson framework.
+5. **Evidence Scale Quantification ($p$-value)**: Locates the observed statistic within the sampling distribution space of $T$, integrates the tail extremes, and calculates a high-precision theoretical $p$-value.
+6. **Post-Hoc Analysis**: The system finally decrypts the underlying true DGP. Based on the designated $\alpha$ threshold, it evaluates the validity of the test decision, rigorously determining the occurrence of Type I (False Positive) or Type II (False Negative) Errors.
 
-- a dot plot (or histogram) of raw observations,
-- a kernel density estimate (KDE) to suggest the shape of the underlying density.
+## 🧮 Parameterized Model Space
 
-At this stage, the true DGP is *hidden*. The learner sees only the empirical evidence, mimicking the inferential uncertainty of applied research.
+The underlying algorithmic engine supports a range of non-negative probability distributions that possess complete sufficient statistics and strictly satisfy the Monotone Likelihood Ratio (MLR) property. For the selected families, the complete sufficient statistic is uniformly the sample sum $\sum X_i$:
 
-### 2. Hypothesis Formulation (Two-Player Logic)
-The interface supports a structured "prosecution vs. defence" metaphor:
+- **Poisson** (Unknown mean): $\mathrm{Pois}(\lambda)$, where $\lambda>0$.
+- **Binomial** (Known trials, unknown probability): $\mathrm{Bin}(n,p)$, where $n$ is fixed, $p\in(0,1)$.
+- **Exponential** (Unknown rate): $\mathrm{Exp}(\lambda)$, where $\lambda>0$.
+- **Geometric** (Unknown probability, support $1,2,\dots$): $\mathrm{Geom}(p)$, where $p\in(0,1)$.
+- **Gamma** (Known shape, unknown scale): $\mathrm{Gamma}(k,\theta)$, where $k$ is fixed, $\theta>0$.
 
-- **User 1 (H₀ – the null hypothesis)**: Specifies a distributional family and a *closed interval* (or point) for the parameter space, representing the status quo. The system immediately fits the corresponding null distribution to the **sufficient statistic** axis.
-- **User 2 (H₁ – the alternative hypothesis)** or User 1 acting in both roles: Specifies the same distributional family but an *open interval* (or one-sided direction) disjoint from H₀, representing the suspected deviation.
+These models encompass typical discrete and continuous probability measures. For discrete distributions, the engine supports theoretical extensions for **Randomized Tests** to ensure exact control over a given significance level $\alpha$ in finite samples.
 
-The hypotheses are explicitly formulated in the canonical `Θ₀` vs `Θ₁` parameter subspace, and the tool checks for necessary conditions (e.g., nested models, MLR orientation).
+## 🔬 System Architecture & Modules
 
-**Default significance level α** is set (e.g., 0.05) and adjustable via a slider.
+### 1. Sampling Distribution & KDE
+Utilizes Gaussian Kernels to calculate a continuous density approximation for sample data. Theoretical model parameters are hidden, exposing only descriptive statistics and KDE curves.
 
-### 3. Sufficient Statistic & Dimensionality Reduction
-A dedicated view maps the raw sample (in ℝⁿ) onto the **realisation of the complete sufficient statistic T(X)**:
+### 2. Hypothesis Configuration Panel
+Provides rigorous boolean logic boundary configurations (closed intervals, open intervals, point hypotheses), dynamically blocking invalid or overlapping hypothesis formulations.
 
-- Normal: `T(X) = X̄` (scalar)
-- Binomial: `T(X) = ΣXᵢ` (integer)
+### 3. Global Power Function Calculation
+Employs high-precision numerical methods (e.g., Beasley-Springer-Moro rational approximation) to plot the continuous trajectory of $P(\text{Reject } H_0 \mid \theta)$ across the entire parameter support domain. Supports step-function rendering for discrete models and smooth transitions for continuous models.
 
-The sampling distribution of `T` under H₀ and H₁ is plotted on the same axes. This visualises the reduction of the sample space without loss of information, a cornerstone of Fisher–Neyman factorisation.
+### 4. Critical Region Topology Visualization
+High-contrast delineation of acceptance and rejection regions. Real-time rendering of Type I and Type II error distribution areas via numerical integration.
 
-### 4. Rejection Region & Power Function
-The critical region is determined by the optimal testing procedure (Neyman–Pearson for simple hypotheses; UMP level-α test for one-sided alternatives in MLR families). The user sees:
+## ⚙️ Under the Hood: Mathematical Completeness
 
-- The **rejection boundary** on the statistic T, highlighted with colour.
-- The **size** α (integral of the null density over the rejection region).
-- The **power** 1−β under H₁ (integral of the alternative density over the rejection region), updated in real time as α is dragged.
-- The **Type I and Type II error areas** shaded distinctly.
+To ensure academic-grade precision and offline availability, this system **does not rely** on any external black-box statistical APIs (e.g., R, SciPy). All theoretical distributions and critical value calculations are implemented from scratch in a custom, pure JavaScript computational engine (`src/utils/math.js`):
 
-### 5. Likelihood Ratio Detector
-A linked plot displays the **likelihood ratio ℒ(θ₁|x) / ℒ(θ₀|x)** (or its monotone equivalent) as a function of T. The threshold corresponding to the Neyman–Pearson critical value is marked, explicitly demonstrating why the test is equivalent to a likelihood ratio test and, in the MLR case, why the Karlin–Rubin theorem yields a UMP test.
+- Gaussian Kernel Density Estimation (KDE) algorithms.
+- Efficient Abramowitz-Stegun approximation expansion for Standard Normal CDFs.
+- Beasley-Springer-Moro rational approximation for Inverse Normal CDFs (Probit function).
+- Wilson-Hilferty transformations and quantile inversion calculations for Gamma and Exponential families.
+- Critical boundary bounding algorithms with continuity corrections for discrete distributions.
 
-### 6. Gamified “Courtroom” Narrative
-The entire workflow is framed as a statistical trial to engage students in an adversarial reasoning process:
+## 🛠 Tech Stack
 
-- **Phase I – Evidence**: The sample is presented.
-- **Phase II – Pleadings**: H₀ and H₁ are formulated.
-- **Phase III – Test Construction**: The optimal test is derived and visualised.
-- **Phase IV – Verdict**: The decision (reject/fail to reject H₀) is compared to the hidden truth, revealing the interplay between inferential error and objective reality.
+- **Frontend Framework**: React 18 (Component-based architecture with closed-loop state management).
+- **Build Tool**: Vite (Hot Module Replacement and production-grade obfuscation/bundling).
+- **Visualization Layer**: Apache ECharts (High-performance Canvas rendering and data-driven graphics).
+- **Core Algorithm**: Vanilla JS (Custom-built mathematical statistics underlying function library).
 
-## Mathematical Integrity
-All calculations (density evaluations, critical values, power, likelihood ratios) are performed in a dedicated pure-JavaScript statistical library (`src/utils/math.js`) implementing:
+## 🚀 Future Research & Extensions
 
-- PDF/PMF and CDF for Normal and Binomial (with appropriate approximations),
-- Quantile functions (via numerical inversion or standard approximations),
-- Integration routines for power and size (numerical quadrature),
-- Complete sufficient statistic verification.
+- [ ] Introduce two-sided UMPU (Uniformly Most Powerful Unbiased) test algorithms in the underlying engine.
+- [ ] Implement conditional inference mechanisms for non-MLR scenarios (e.g., multimodal distributions or mixture models).
+- [ ] Expand the parameterized model space to a broader range of exponential families (Inverse Gaussian, Negative Binomial).
+- [ ] Construct an automated analytical report export module (complying with LaTeX typesetting standards).
 
-No external statistics packages are used for the inference core, ensuring full transparency of the logical pipeline.
-
-## Technology Stack
-
-- **React 18**: Component-based UI with state tightly coupled to hypothesis parameters.
-- **Vite**: Build tooling for fast development and production bundles.
-- **Apache ECharts**: Declarative charting with high customizability for statistical graphics.
-- **Custom Math Layer**: Fully self-contained statistics engine (see `math.js`).
-
-## Future Extensions
-
-- Support for additional exponential families with MLR (e.g., Poisson, Exponential).
-- Visualisation of two-sided UMPU tests and conditional inference for non-MLR cases.
-- Comparative power curve displays for multiple test procedures.
-- Integration of randomised tests for discrete distributions.
+---
+*Statistical Inference Visual Lab — Translating abstract derivations into visible parameter matrices.*
